@@ -1,0 +1,33 @@
+* { box-sizing:border-box }
+body { margin:0; min-height:100vh; min-height:100svh; display:grid; place-items:center; color:#202046; background:#f7f6fc; font-family:Arial,sans-serif }
+main { display:grid; grid-template-columns:36% 59%; gap:5%; align-items:center; width:min(1100px,92%); padding:20px 0 }
+.label { display:flex; gap:10px; align-items:center; font-weight:800; font-size:13px; color:#5347bf; letter-spacing:3px }
+.label svg { width:36px }
+h1 { font-size:clamp(32px,4.9vw,58px); letter-spacing:-.05em; margin:13px 0 18px }
+p { color:#53536c; font-size:clamp(16px,1.65vw,19px); line-height:1.45; min-height:3em; margin:0; max-width:340px }
+dl { display:flex; margin:21px 0 25px }
+dl div { padding:0 7%; border-left:1px solid #cccbdc }
+dl div:first-child { padding-left:0; border:none }
+dt { font-size:14px; color:#56566d }
+dd { margin:6px 0 0; font-size:clamp(21px,2.6vw,32px); font-weight:700; white-space:nowrap; letter-spacing:-.04em }
+button { cursor:pointer; border:none; font:inherit;  -webkit-tap-highlight-color:transparent }
+button:focus-visible { outline:3px solid #e7762e; outline-offset:3px }
+#restart { background:#26244c; color:white; display:flex; justify-content:center; align-items:center; gap:9px; padding:15px 24px; border-radius:14px; font-weight:bold }
+#restart svg { width:20px }
+#restart:hover { background:#413984 }
+#board { width:min(100%,calc(100vh - 60px)); justify-self:center; display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(8px,1.25vw,16px) }
+.card { padding:0; border-radius:15%; aspect-ratio:1; display:grid; place-items:center; background:#574bc8; box-shadow:0 4px #392f98; position:relative; transition:transform .15s,background .15s }
+.card::after { content:''; position:absolute; inset:6%; border:1px solid #ffffff50; border-radius:13% }
+.card svg { width:78%; height:78%; position:absolute }
+@media (hover:hover) { .card:not([aria-disabled=true]):hover { transform:translateY(-3px); background:#695adb } }
+.card.open,.card.found { background:white; box-shadow:inset 0 0 0 2px #857ae4,0 4px #d5d0f7; cursor:default }
+.card.found { background:#e3f8f0; box-shadow:inset 0 0 0 2px #55b498,0 4px #b0dfcf }
+.card.found::after { content:'✓'; inset:auto 6% 6% auto; background:#17765c; border:none; color:white; border-radius:50%; width:18%; aspect-ratio:1; display:grid; place-content:center; font-size:clamp(11px,1.3vw,17px); font-weight:bold }
+@media(prefers-reduced-motion:reduce) { .card { transition:none } }
+
+#level { display:flex; padding:4px; background:#e8e6f7; border-radius:12px; width:238px; margin-bottom:18px }
+#level button { flex:1; border-radius:9px; padding:10px; background:transparent; color:#524e75; font-size:16px; font-weight:600 }
+#level button[aria-pressed=true] { background:#574bc8; color:white }
+#level button:hover:not([aria-pressed=true]) { background:#dcd8fa }
+kbd { border:1px solid #ffffff69; border-radius:5px; font:13px Arial; padding:2px 5px; margin-left:10px }
+.hint { margin-top:18px; color:#5c5978; font-size:14px }
